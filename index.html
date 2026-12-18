@@ -16,7 +16,7 @@
       --danger: #ef4444;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -90,7 +90,6 @@
       transition: grid-template-columns 0.35s ease;
     }
 
-    /* 패널 접힌 상태 */
     .grid.panel-collapsed {
       grid-template-columns: 1fr;
     }
@@ -113,7 +112,6 @@
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
     }
 
-    /* Wheel Section */
     .wheel-section {
       display: flex;
       flex-direction: column;
@@ -133,12 +131,10 @@
       transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* 패널이 접히면 돌림판 확대 */
     .grid.panel-collapsed .wheel-wrapper {
       max-width: 600px;
     }
 
-    /* 말랑한 대형 룰렛 플래퍼(화살표) */
     .flapper-wrap {
       position: absolute;
       top: -22px;
@@ -223,7 +219,6 @@
       cursor: not-allowed;
     }
 
-    /* Panel Section */
     .tabs {
       display: flex;
       gap: 8px;
@@ -258,17 +253,27 @@
       margin-bottom: 14px;
     }
 
-    input[type="text"], textarea {
-      width: 100%;
+    input[type="text"], input[type="number"], textarea {
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 0.95rem;
       outline: none;
       transition: border-color 0.15s;
+      background: #fff;
     }
 
-    input[type="text"]:focus, textarea:focus {
+    input[type="text"], textarea {
+      width: 100%;
+    }
+
+    .weight-input-new {
+      width: 78px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    input[type="text"]:focus, input[type="number"]:focus, textarea:focus {
       border-color: var(--primary);
     }
 
@@ -289,7 +294,7 @@
 
     .item-list {
       list-style: none;
-      max-height: 240px;
+      max-height: 260px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -301,20 +306,67 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 12px;
+      gap: 8px;
+      padding: 8px 10px;
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .item-label {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-name {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .prob-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #4338ca;
+      background: #eef2ff;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .weight-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .step-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .step-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .row-weight {
+      width: 52px;
+      padding: 4px 6px !important;
+      font-size: 0.85rem !important;
+      text-align: center;
     }
 
     .color-dot {
@@ -332,6 +384,7 @@
       cursor: pointer;
       padding: 2px 6px;
       border-radius: 6px;
+      flex-shrink: 0;
     }
 
     .del-btn:hover {
@@ -348,6 +401,12 @@
 
     .bulk-area.active {
       display: flex;
+    }
+
+    .bulk-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
     }
 
     .list-area.hidden {
@@ -373,7 +432,6 @@
       font-size: 0.85rem;
     }
 
-    /* History */
     .history-card {
       margin-top: 20px;
     }
@@ -398,7 +456,6 @@
       font-weight: 600;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -490,17 +547,12 @@
     </header>
 
     <div class="grid" id="mainGrid">
-      <!-- 돌림판 영역 -->
       <div class="card wheel-section">
         <div class="wheel-wrapper">
-          <!-- 대형 룰렛 스타일의 빨간 플래퍼(말랑한 화살표) -->
           <div class="flapper-wrap">
             <svg class="flapper" id="flapper" viewBox="0 0 48 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- 상단 둥근 고정부 -->
               <circle cx="24" cy="18" r="14" fill="#ef4444" stroke="#b91c1c" stroke-width="2.5"/>
-              <!-- 아래로 내려오는 유연한 꼬리(막대에 닿는 부분) -->
               <path d="M16 26 L21.5 64 C22.1 67.2 25.9 67.2 26.5 64 L32 26 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="2" stroke-linejoin="round"/>
-              <!-- 중앙 볼트 핀 -->
               <circle cx="24" cy="18" r="5" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
             </svg>
           </div>
@@ -510,7 +562,6 @@
         <button class="spin-btn" id="spinBtn">돌림판 돌리기</button>
       </div>
 
-      <!-- 항목 관리 및 기록 영역 (접기/펼치기 가능) -->
       <div class="side-panel" id="sidePanel">
         <div class="card">
           <div class="tabs">
@@ -521,13 +572,15 @@
           <div class="list-area" id="singleArea">
             <div class="input-row">
               <input type="text" id="itemInput" placeholder="항목 입력 후 Enter" maxlength="24" />
+              <input type="number" id="weightInput" class="weight-input-new" min="0" max="9999" step="1" value="10" title="확률/칸 크기 가중치" />
               <button class="btn-sm" id="addBtn">추가</button>
             </div>
             <ul class="item-list" id="itemList"></ul>
           </div>
 
           <div class="bulk-area" id="bulkArea">
-            <textarea id="bulkInput" rows="8" placeholder="항목을 줄바꿈(Enter)으로 구분해 입력하세요."></textarea>
+            <div class="bulk-hint">줄바꿈으로 항목을 구분하세요. 쉼표(,)나 콜론(:) 뒤에 숫자를 쓰면 칸 크기/확률 가중치가 적용됩니다. (예: <code>치킨, 30</code> 또는 <code>꽝, 2</code>)</div>
+            <textarea id="bulkInput" rows="8" placeholder="치킨, 30&#10;피자, 20&#10;떡볶이, 15&#10;삼겹살, 15&#10;초밥, 12&#10;마라탕, 8"></textarea>
             <button class="btn-sm" id="applyBulkBtn" style="padding: 10px;">목록에 적용하기</button>
           </div>
 
@@ -547,7 +600,6 @@
     </div>
   </div>
 
-  <!-- 당첨 모달 -->
   <div class="modal-backdrop" id="modal">
     <div class="modal">
       <div class="sub">🎉 당첨 결과</div>
@@ -566,7 +618,16 @@
       '#3b82f6', '#fb923c', '#14b8a6', '#a855f7'
     ];
 
-    let items = ['치킨', '피자', '떡볶이', '삼겹살', '초밥', '마라탕'];
+    // { label: string, weight: number } 형태로 칸 크기와 확률을 동시에 결정
+    let items = [
+      { label: '치킨', weight: 30 },
+      { label: '피자', weight: 20 },
+      { label: '떡볶이', weight: 15 },
+      { label: '삼겹살', weight: 15 },
+      { label: '초밥', weight: 12 },
+      { label: '마라탕', weight: 8 }
+    ];
+
     let history = [];
     let currentRotation = 0;
     let isSpinning = false;
@@ -574,7 +635,6 @@
     let lastWinnerIndex = -1;
     let audioCtx = null;
 
-    // 말랑한 플래퍼 스프링 물리 변수
     let flapperAngle = 0;
     let flapperVel = 0;
 
@@ -584,6 +644,7 @@
     const mainGrid = document.getElementById('mainGrid');
     const panelToggleBtn = document.getElementById('panelToggleBtn');
     const itemInput = document.getElementById('itemInput');
+    const weightInput = document.getElementById('weightInput');
     const itemList = document.getElementById('itemList');
     const bulkInput = document.getElementById('bulkInput');
     const itemCount = document.getElementById('itemCount');
@@ -592,6 +653,52 @@
     const centerSpinBtn = document.getElementById('centerSpinBtn');
     const modal = document.getElementById('modal');
     const winnerText = document.getElementById('winnerText');
+
+    function sanitizeWeight(val, fallback = 10) {
+      const n = parseFloat(val);
+      if (Number.isNaN(n) || n < 0) return fallback;
+      return Math.round(n * 100) / 100;
+    }
+
+    function getTotalWeight() {
+      return items.reduce((sum, item) => sum + Math.max(0, item.weight), 0);
+    }
+
+    function getProbabilities() {
+      const total = getTotalWeight();
+      if (total <= 0) {
+        return items.map(() => 0);
+      }
+      return items.map(item => (Math.max(0, item.weight) / total) * 100);
+    }
+
+    // 각 칸의 [startAngle, endAngle] (0 ~ 2π 기준, 12시 방향이 0) 계산
+    function getSectorRanges() {
+      const total = getTotalWeight();
+      if (items.length === 0 || total <= 0) return [];
+      let acc = 0;
+      return items.map((item, idx) => {
+        const w = Math.max(0, item.weight);
+        const angle = (w / total) * Math.PI * 2;
+        const start = acc;
+        const end = idx === items.length - 1 ? Math.PI * 2 : acc + angle;
+        acc += angle;
+        return { start, end, angle, weight: w };
+      });
+    }
+
+    function getSectorAtPointer(rotation) {
+      const ranges = getSectorRanges();
+      if (ranges.length === 0) return -1;
+      const twoPi = Math.PI * 2;
+      const pointerAngle = (((-rotation) % twoPi) + twoPi) % twoPi;
+      for (let i = 0; i < ranges.length; i++) {
+        if (pointerAngle >= ranges[i].start && pointerAngle < ranges[i].end) {
+          return i;
+        }
+      }
+      return ranges.length - 1;
+    }
 
     function ensureAudio() {
       if (!audioCtx) {
@@ -606,7 +713,6 @@
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'triangle';
-      // 느릴수록 조금 더 묵직하고 쫄깃한 소리
       const baseFreq = 460 + speedRatio * 240;
       osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.045);
@@ -643,29 +749,33 @@
 
       ctx.clearRect(0, 0, size, size);
 
-      if (items.length === 0) {
+      const total = getTotalWeight();
+      if (items.length === 0 || total <= 0) {
         ctx.beginPath();
         ctx.arc(cx, cy, radius, 0, Math.PI * 2);
         ctx.fillStyle = '#e2e8f0';
         ctx.fill();
         ctx.fillStyle = '#64748b';
-        ctx.font = 'bold 30px sans-serif';
+        ctx.font = 'bold 28px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('항목을 추가해주세요', cx, cy);
+        ctx.fillText(items.length === 0 ? '항목을 추가해주세요' : '가중치를 0보다 크게 설정하세요', cx, cy);
         return;
       }
 
-      const slice = (Math.PI * 2) / items.length;
+      const ranges = getSectorRanges();
 
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(currentRotation);
 
-      // 1. 칸(섹터) 그리기
-      items.forEach((label, i) => {
-        const start = i * slice - Math.PI / 2;
-        const end = start + slice;
+      // 1. 가중치 비율에 따른 칸(섹터) 그리기
+      items.forEach((item, i) => {
+        const { start: rStart, end: rEnd, angle } = ranges[i];
+        if (angle <= 0) return;
+
+        const start = rStart - Math.PI / 2;
+        const end = rEnd - Math.PI / 2;
 
         ctx.beginPath();
         ctx.moveTo(0, 0);
@@ -677,16 +787,21 @@
         ctx.strokeStyle = '#ffffff';
         ctx.stroke();
 
-        ctx.save();
-        ctx.rotate(start + slice / 2);
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#ffffff';
-        const fontSize = items.length > 12 ? 24 : items.length > 8 ? 28 : 34;
-        ctx.font = `bold ${fontSize}px sans-serif`;
-        const text = label.length > 10 ? label.slice(0, 10) + '…' : label;
-        ctx.fillText(text, radius - 42, 0);
-        ctx.restore();
+        // 좁은 칸에서도 글자가 겹치지 않도록 각도에 맞춰 크기 조절
+        const deg = (angle * 180) / Math.PI;
+        if (deg >= 6) {
+          ctx.save();
+          ctx.rotate(start + angle / 2);
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#ffffff';
+          const fontSize = deg < 15 ? 18 : deg < 28 ? 24 : 32;
+          ctx.font = `bold ${fontSize}px sans-serif`;
+          const maxLen = deg < 15 ? 5 : deg < 25 ? 8 : 10;
+          const text = item.label.length > maxLen ? item.label.slice(0, maxLen) + '…' : item.label;
+          ctx.fillText(text, radius - 42, 0);
+          ctx.restore();
+        }
       });
 
       // 2. 외곽 테두리
@@ -696,23 +811,22 @@
       ctx.strokeStyle = '#1e293b';
       ctx.stroke();
 
-      // 3. 2번 사진처럼 칸 경계마다 화살표가 부딪히는 노란색 입체 핀(막대) 그리기
+      // 3. 각 칸 경계마다 노란색 핀 배치
       const pegRadius = radius - 14;
-      items.forEach((_, i) => {
-        const angle = i * slice - Math.PI / 2;
+      ranges.forEach((r) => {
+        if (r.angle <= 0) return;
+        const angle = r.start - Math.PI / 2;
         const px = Math.cos(angle) * pegRadius;
         const py = Math.sin(angle) * pegRadius;
 
-        // 핀 그림자
         ctx.beginPath();
-        ctx.arc(px + 2, py + 3, 11, 0, Math.PI * 2);
+        ctx.arc(px + 2, py + 3, 10, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
         ctx.fill();
 
-        // 핀 본체 (노란색)
         ctx.beginPath();
-        ctx.arc(px, py, 10.5, 0, Math.PI * 2);
-        const grad = ctx.createRadialGradient(px - 3, py - 3, 1, px, py, 11);
+        ctx.arc(px, py, 9.5, 0, Math.PI * 2);
+        const grad = ctx.createRadialGradient(px - 3, py - 3, 1, px, py, 10);
         grad.addColorStop(0, '#fef08a');
         grad.addColorStop(0.55, '#facc15');
         grad.addColorStop(1, '#ca8a04');
@@ -727,14 +841,12 @@
     }
 
     function updateFlapper(dt) {
-      // 말랑하고 탄력 있는 스프링 복원 물리
-      const stiffness = 240; // 복원력
-      const damping = 14;    // 감쇠(진동 조절)
+      const stiffness = 240;
+      const damping = 14;
       const force = -stiffness * flapperAngle - damping * flapperVel;
       flapperVel += force * dt;
       flapperAngle += flapperVel * dt;
 
-      // 과도하게 꺾이지 않도록 제한
       if (flapperAngle > 38) flapperAngle = 38;
       if (flapperAngle < -46) flapperAngle = -46;
 
@@ -743,26 +855,66 @@
 
     function renderItems() {
       itemList.innerHTML = '';
+      const probs = getProbabilities();
+
       items.forEach((item, idx) => {
         const li = document.createElement('li');
         li.className = 'item-row';
+        const probText = `${probs[idx].toFixed(1)}%`;
+
         li.innerHTML = `
           <span class="item-label">
             <span class="color-dot" style="background:${PALETTE[idx % PALETTE.length]}"></span>
-            <span></span>
+            <span class="item-name"></span>
+            <span class="prob-badge">${probText}</span>
           </span>
-          <button class="del-btn" title="삭제">×</button>
+          <div class="weight-controls">
+            <button type="button" class="step-btn dec-btn" title="가중치 감소">−</button>
+            <input type="number" class="row-weight" min="0" max="9999" step="1" value="${item.weight}" title="가중치" />
+            <button type="button" class="step-btn inc-btn" title="가중치 증가">+</button>
+          </div>
+          <button type="button" class="del-btn" title="삭제">×</button>
         `;
-        li.querySelector('.item-label span:last-child').textContent = item;
+
+        li.querySelector('.item-name').textContent = item.label;
+
+        const wInput = li.querySelector('.row-weight');
+        wInput.addEventListener('change', () => {
+          if (isSpinning) {
+            wInput.value = item.weight;
+            return;
+          }
+          item.weight = sanitizeWeight(wInput.value, 0);
+          updateAll(false);
+        });
+
+        li.querySelector('.dec-btn').onclick = () => {
+          if (isSpinning) return;
+          item.weight = Math.max(0, Math.round((item.weight - 5) * 100) / 100);
+          updateAll(false);
+        };
+
+        li.querySelector('.inc-btn').onclick = () => {
+          if (isSpinning) return;
+          item.weight = Math.round((item.weight + 5) * 100) / 100;
+          updateAll(false);
+        };
+
         li.querySelector('.del-btn').onclick = () => {
           if (isSpinning) return;
           items.splice(idx, 1);
-          updateAll();
+          updateAll(true);
         };
+
         itemList.appendChild(li);
       });
-      itemCount.textContent = `총 ${items.length}개 항목`;
-      bulkInput.value = items.join('\n');
+
+      const total = getTotalWeight();
+      itemCount.textContent = `총 ${items.length}개 항목 · 가중치 합 ${total}`;
+    }
+
+    function syncBulkTextarea() {
+      bulkInput.value = items.map(i => `${i.label}, ${i.weight}`).join('\n');
     }
 
     function renderHistory() {
@@ -779,8 +931,9 @@
       });
     }
 
-    function updateAll() {
+    function updateAll(syncBulk = true) {
       renderItems();
+      if (syncBulk) syncBulkTextarea();
       drawWheel();
     }
 
@@ -788,27 +941,27 @@
       if (isSpinning) return;
       const val = itemInput.value.trim();
       if (!val) return;
-      items.push(val);
+      const w = sanitizeWeight(weightInput.value, 10);
+      items.push({ label: val, weight: w });
       itemInput.value = '';
-      updateAll();
+      updateAll(true);
     }
 
     function spin() {
-      if (isSpinning || items.length < 1) return;
+      if (isSpinning || items.length < 1 || getTotalWeight() <= 0) return;
       ensureAudio();
       isSpinning = true;
       spinBtn.disabled = true;
       centerSpinBtn.disabled = true;
 
-      const slice = (Math.PI * 2) / items.length;
       const extraSpins = (5 + Math.random() * 3) * Math.PI * 2;
       const randomOffset = Math.random() * Math.PI * 2;
       const startRotation = currentRotation;
       const targetRotation = startRotation + extraSpins + randomOffset;
-      const duration = 4800; // 막대 틱 긴장감을 위해 살짝 여유 있는 감속
+      const duration = 4800;
       const startTime = performance.now();
       let lastTime = startTime;
-      let lastSector = -1;
+      let lastSector = getSectorAtPointer(currentRotation);
 
       function animate(now) {
         const dt = Math.min((now - lastTime) / 1000, 0.05);
@@ -816,19 +969,15 @@
 
         const elapsed = now - startTime;
         const progress = Math.min(elapsed / duration, 1);
-        // 초반 빠르고 후반에 길게 쫄깃하게 감속
         const eased = 1 - Math.pow(1 - progress, 4);
         currentRotation = startRotation + (targetRotation - startRotation) * eased;
 
         const speedRatio = Math.max(0, 1 - progress);
-        const normalized = ((-currentRotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-        const sector = Math.floor(normalized / slice) % items.length;
+        const sector = getSectorAtPointer(currentRotation);
 
-        // 노란 핀(막대)이 화살표를 스칠 때!
-        if (sector !== lastSector) {
+        if (sector !== -1 && sector !== lastSector) {
           lastSector = sector;
           playTick(speedRatio);
-          // 시계방향 회전 시 핀이 오른쪽으로 지나가며 플래퍼 끝을 강하게 밀어줌
           const kick = 26 + speedRatio * 14;
           flapperAngle = Math.min(flapperAngle - kick, -18);
           flapperVel = -160 - speedRatio * 140;
@@ -840,7 +989,6 @@
         if (progress < 1) {
           requestAnimationFrame(animate);
         } else {
-          // 멈춘 뒤 플래퍼가 부드럽게 제자리로 떨리며 복귀
           let settleTime = 0;
           function settle(t) {
             const sdt = Math.min((t - lastTime) / 1000, 0.05);
@@ -860,8 +1008,9 @@
           isSpinning = false;
           spinBtn.disabled = false;
           centerSpinBtn.disabled = false;
-          lastWinnerIndex = sector;
-          const winner = items[sector];
+          const winnerIdx = sector !== -1 ? sector : 0;
+          lastWinnerIndex = winnerIdx;
+          const winner = items[winnerIdx].label;
           history.unshift(winner);
           renderHistory();
           winnerText.textContent = winner;
@@ -873,7 +1022,6 @@
       requestAnimationFrame(animate);
     }
 
-    // Confetti
     function launchConfetti() {
       const c = document.getElementById('confetti');
       const cx = c.getContext('2d');
@@ -910,14 +1058,12 @@
       step();
     }
 
-    // 패널 접기 / 펼치기 토글
     panelToggleBtn.onclick = () => {
       const collapsed = mainGrid.classList.toggle('panel-collapsed');
       panelToggleBtn.classList.toggle('active', collapsed);
       panelToggleBtn.textContent = collapsed ? '📂 패널 펼치기' : '📁 패널 접기';
     };
 
-    // Events
     document.getElementById('addBtn').onclick = addItem;
     itemInput.addEventListener('keydown', e => {
       if (e.key === 'Enter') addItem();
@@ -935,6 +1081,7 @@
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const isBulk = btn.dataset.tab === 'bulk';
+        if (isBulk) syncBulkTextarea();
         document.getElementById('singleArea').classList.toggle('hidden', isBulk);
         document.getElementById('bulkArea').classList.toggle('active', isBulk);
       };
@@ -942,17 +1089,27 @@
 
     document.getElementById('applyBulkBtn').onclick = () => {
       if (isSpinning) return;
-      items = bulkInput.value
+      const lines = bulkInput.value
         .split('\n')
         .map(s => s.trim())
         .filter(Boolean);
-      updateAll();
+
+      items = lines.map(line => {
+        const match = line.match(/^(.*?)\s*[,:]\s*(-?\d+(?:\.\d+)?)\s*$/);
+        if (match) {
+          const label = match[1].trim();
+          const weight = sanitizeWeight(match[2], 10);
+          return { label: label || '항목', weight };
+        }
+        return { label: line, weight: 10 };
+      });
+      updateAll(true);
     };
 
     document.getElementById('clearBtn').onclick = () => {
       if (isSpinning) return;
       items = [];
-      updateAll();
+      updateAll(true);
     };
 
     document.getElementById('closeModalBtn').onclick = () => {
@@ -962,7 +1119,7 @@
     document.getElementById('excludeBtn').onclick = () => {
       if (lastWinnerIndex >= 0 && lastWinnerIndex < items.length) {
         items.splice(lastWinnerIndex, 1);
-        updateAll();
+        updateAll(true);
       }
       modal.classList.remove('open');
     };
@@ -971,7 +1128,7 @@
       if (e.target === modal) modal.classList.remove('open');
     };
 
-    updateAll();
+    updateAll(true);
   </script>
 </body>
 </html>
